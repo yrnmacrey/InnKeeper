@@ -1,0 +1,498 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and appearance/active context preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "appearanceMode": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"] },
+        "activeBusinessId": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "appearanceMode", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Hospitality business/property managed in an owner portfolio.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["HOTEL", "RESTAURANT", "BAR", "RESORT", "LODGE", "MIXED"] },
+        "currencyCode": { "type": "string" },
+        "taxRatePercent": { "type": "number" },
+        "operatingDay": { "type": "string" },
+        "receiptHeader": { "type": "string" },
+        "receiptFooter": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "recommendedAppearance": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "memberUids", "name", "businessType", "currencyCode", "operatingDay", "active", "createdAt", "updatedAt"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Branch or department/storage location inside a hospitality business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "departments": { "type": "array" },
+        "storageLocations": { "type": "array" },
+        "operatingHours": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Staff assignment with multi-role capabilities and delegation limits within a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "branchId": { "type": "string" },
+        "assignedRoles": { "type": "array" },
+        "activeRole": { "type": "string" },
+        "maxDiscountPercent": { "type": "number" },
+        "canApprovePurchases": { "type": "boolean" },
+        "canCloseDay": { "type": "boolean" },
+        "clockedIn": { "type": "boolean" },
+        "lastClockInAt": { "type": "string", "format": "date-time" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "displayName", "assignedRoles", "activeRole", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Expiring, single-use, revocable staff invitation token.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "branchId": { "type": "string" },
+        "invitedEmail": { "type": "string" },
+        "assignedRoles": { "type": "array" },
+        "inviterUid": { "type": "string" },
+        "inviterName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REVOKED", "EXPIRED"] },
+        "acceptedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "assignedRoles", "inviterUid", "status", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Sellable food, beverage, or hospitality service with optional recipe BOM deductions.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "prepStation": { "type": "string", "enum": ["KITCHEN", "BAR", "COUNTER"] },
+        "price": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "recipeComponents": { "type": "array" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "prepStation", "price", "available", "createdAt", "updatedAt"]
+    },
+    "PosOrder": {
+      "title": "PosOrder",
+      "description": "POS order with table/room assignment, kitchen/bar routing, lifecycle status, and non-destructive adjustments.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderNumber": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "operatingDay": { "type": "string" },
+        "tableOrRoom": { "type": "string" },
+        "roomId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ENTERED", "PREPARING", "SERVED", "BILLED", "PAID", "OUTSTANDING", "REVERSED"] },
+        "kitchenStatus": { "type": "string", "enum": ["NONE", "PENDING", "PREPARING", "READY", "SERVED"] },
+        "barStatus": { "type": "string", "enum": ["NONE", "PENDING", "PREPARING", "READY", "SERVED"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "waiterUid": { "type": "string" },
+        "waiterName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "servedByName": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "reprintCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "reversalReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "orderNumber", "receiptNumber", "operatingDay", "status", "totalAmount", "paidAmount", "waiterUid", "activeRole", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Append-only payment ledger entry supporting split tenders and Cash/M-Pesa verification status.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "operatingDay": { "type": "string" },
+        "method": { "type": "string", "enum": ["CASH", "MPESA", "CARD", "BANK_TRANSFER", "ROOM_CHARGE"] },
+        "amount": { "type": "number" },
+        "referenceCode": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["CASH_DRAWER", "MANUAL_UNVERIFIED", "PROVIDER_VERIFIED", "REVERSED"] },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "orderId", "operatingDay", "method", "amount", "verificationStatus", "actorUid", "activeRole", "createdAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Stock SKU scoped by business, branch, department, and storage location.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "department": { "type": "string" },
+        "storageLocation": { "type": "string" },
+        "unit": { "type": "string" },
+        "currentStock": { "type": "number" },
+        "minimumLevel": { "type": "number" },
+        "maxCapacity": { "type": "number" },
+        "avgDailyConsumption": { "type": "number" },
+        "supplierLeadDays": { "type": "integer" },
+        "unitCost": { "type": "number" },
+        "expiryDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "storageLocation", "unit", "currentStock", "minimumLevel", "unitCost", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Append-only inventory movement ledger entry (receipt, consumption, wastage, transfer, count variance).",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "inventoryItemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "storageLocation": { "type": "string" },
+        "movementType": { "type": "string", "enum": ["OPENING", "RECEIPT", "CONSUMPTION", "TRANSFER_IN", "TRANSFER_OUT", "WASTAGE", "DAMAGE", "EXPIRY", "PHYSICAL_COUNT_ADJUSTMENT"] },
+        "quantityDelta": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "operatingDay": { "type": "string" },
+        "reference": { "type": "string" },
+        "reason": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "inventoryItemId", "itemName", "movementType", "quantityDelta", "operatingDay", "actorUid", "activeRole", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Vendor/supplier record with contact details, payment terms, balance, and price alert status.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "paymentTerms": { "type": "string" },
+        "outstandingBalance": { "type": "number" },
+        "priceIncreaseFlagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "createdAt", "updatedAt"]
+    },
+    "PurchaseRequest": {
+      "title": "PurchaseRequest",
+      "description": "Procurement request following request -> approve/reject -> receive actual quantities workflow.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "inventoryItemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "storageLocation": { "type": "string" },
+        "requestedQty": { "type": "number" },
+        "receivedQty": { "type": "number" },
+        "estimatedUnitCost": { "type": "number" },
+        "actualUnitCost": { "type": "number" },
+        "budgetLimit": { "type": "number" },
+        "status": { "type": "string", "enum": ["REQUESTED", "APPROVED", "REJECTED", "RECEIVED"] },
+        "requestedByUid": { "type": "string" },
+        "requestedByName": { "type": "string" },
+        "approvedByUid": { "type": "string" },
+        "approvedByName": { "type": "string" },
+        "receivedByName": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "batchNumber": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "itemName", "requestedQty", "estimatedUnitCost", "status", "requestedByUid", "createdAt", "updatedAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Operating expense or stock purchase cash outflow record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "category": { "type": "string", "enum": ["STOCK_PURCHASE", "PAYROLL", "RENT", "UTILITIES", "MAINTENANCE", "TAXES", "SUPPLIER_PAYMENT", "OTHER"] },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "operatingDay": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "category", "description", "amount", "operatingDay", "actorUid", "activeRole", "createdAt"]
+    },
+    "DailyClose": {
+      "title": "DailyClose",
+      "description": "Immutable daily sales closing snapshot with cash/M-Pesa reconciliation.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "operatingDay": { "type": "string" },
+        "nextOperatingDay": { "type": "string" },
+        "totalSales": { "type": "number" },
+        "recordedCash": { "type": "number" },
+        "physicalCash": { "type": "number" },
+        "cashVariance": { "type": "number" },
+        "recordedMpesaManual": { "type": "number" },
+        "recordedMpesaVerified": { "type": "number" },
+        "statementMpesa": { "type": "number" },
+        "mpesaVariance": { "type": "number" },
+        "totalCardAndBank": { "type": "number" },
+        "totalExpenses": { "type": "number" },
+        "outstandingOrdersCount": { "type": "integer" },
+        "closedByUid": { "type": "string" },
+        "closedByName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "operatingDay", "totalSales", "closedByUid", "activeRole", "createdAt"]
+    },
+    "RoomUnit": {
+      "title": "RoomUnit",
+      "description": "Accommodation room with occupancy, housekeeping, and maintenance state.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "roomNumber": { "type": "string" },
+        "roomType": { "type": "string" },
+        "nightlyRate": { "type": "number" },
+        "status": { "type": "string", "enum": ["AVAILABLE", "OCCUPIED", "RESERVED", "DIRTY", "CLEANING", "MAINTENANCE"] },
+        "currentGuestName": { "type": "string" },
+        "currentFolioBalance": { "type": "number" },
+        "assignedHousekeeper": { "type": "string" },
+        "maintenanceNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "roomNumber", "roomType", "nightlyRate", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Owner-manager communication message with optional linked record and formal approval action.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "channel": { "type": "string", "enum": ["DIRECT", "BRANCH_OPS", "ANNOUNCEMENTS", "SHIFT_HANDOVER"] },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "body": { "type": "string" },
+        "linkedRecordType": { "type": "string" },
+        "linkedRecordId": { "type": "string" },
+        "linkedSummary": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "channel", "senderUid", "senderName", "senderRole", "body", "createdAt", "updatedAt"]
+    },
+    "ShiftRecord": {
+      "title": "ShiftRecord",
+      "description": "Employee shift clock-in/clock-out and handover acknowledgement record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffUid": { "type": "string" },
+        "staffName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "HANDED_OVER"] },
+        "openingCash": { "type": "number" },
+        "closingCash": { "type": "number" },
+        "openOrdersAck": { "type": "boolean" },
+        "stockIssuesNote": { "type": "string" },
+        "handoverToName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "staffUid", "staffName", "activeRole", "status", "createdAt", "updatedAt"]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Immutable append-only audit log event for operational and financial accountability.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "activeRole": { "type": "string" },
+        "action": { "type": "string" },
+        "previousValue": { "type": "string" },
+        "newValue": { "type": "string" },
+        "approvalReference": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "CRITICAL"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "actorUid", "activeRole", "action", "severity", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account profile and theme/context preferences."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Hospitality business/property portfolio entries."
+    },
+    "/businesses/{businessId}/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Branches, departments, and storage locations inside a business."
+    },
+    "/businesses/{businessId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Multi-role staff assignments and delegation bounds."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Expiring, single-use staff invitation tokens."
+    },
+    "/businesses/{businessId}/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Menu items and recipe/BOM deductions."
+    },
+    "/businesses/{businessId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PosOrder" },
+      "description": "POS orders, kitchen/bar routing, and sales records."
+    },
+    "/businesses/{businessId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Append-only payment ledger records."
+    },
+    "/businesses/{businessId}/inventoryItems/{invId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Stock items by storage location."
+    },
+    "/businesses/{businessId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Append-only inventory movement ledger."
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Suppliers and payment terms."
+    },
+    "/businesses/{businessId}/purchaseRequests/{prId}": {
+      "schema": { "$ref": "#/entities/PurchaseRequest" },
+      "description": "Procurement workflow requests."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Operating expenses and stock purchase payments."
+    },
+    "/businesses/{businessId}/dailyCloses/{closeId}": {
+      "schema": { "$ref": "#/entities/DailyClose" },
+      "description": "Immutable daily sales closing snapshots."
+    },
+    "/businesses/{businessId}/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/RoomUnit" },
+      "description": "Accommodation rooms, guest folios, and housekeeping."
+    },
+    "/businesses/{businessId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-manager communication and linked approvals."
+    },
+    "/businesses/{businessId}/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/ShiftRecord" },
+      "description": "Staff shift clock-in/out and handover records."
+    },
+    "/businesses/{businessId}/auditEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Append-only audit trail."
+    }
+  }
+}

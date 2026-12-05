@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Architectural Champagne-Gold corner bracket echoing the Innkeeper blueprint -->
+    <path
+        android:fillColor="#99D5B77A"
+        android:pathData="M65,28 L79,28 L79,42 L76,42 L76,31 L65,31 Z" />
+    <!-- Geometric custom 'i' dot (precision chamfered keystone) -->
+    <path
+        android:fillColor="#D5B77A"
+        android:pathData="M47,29 L57,29 L61,33 L61,41 L47,41 Z" />
+    <!-- Geometric custom 'i' stem with authoritative serif and ledger plinth -->
+    <path
+        android:fillColor="#D5B77A"
+        android:pathData="M42,47 L60,47 L60,74 L66,74 L66,80 L42,80 L42,74 L48,74 L48,53 L42,53 Z" />
+</vector>

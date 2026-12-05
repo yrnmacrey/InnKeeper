@@ -1,0 +1,6 @@
+{
+  "name": "Innkeeper",
+  "description": "Hospitality operations and management platform for multi-property portfolios, POS, inventory, closing, finance, accommodation, and AI insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
